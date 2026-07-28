@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "companion_pet",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "glim_spawn_egg": {
+      "textures": "textures/items/glim_spawn_egg"
+    }
+  }
+}

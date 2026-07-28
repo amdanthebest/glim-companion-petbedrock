@@ -1,0 +1,152 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "portfolio:glim",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "portfolio:mood": {
+          "type": "enum",
+          "values": ["idle", "happy", "hungry", "sitting"],
+          "default": "idle",
+          "client_sync": true
+        },
+        "portfolio:is_sitting": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "portfolio:baby": {
+        "minecraft:scale": { "value": 0.5 },
+        "minecraft:ageable": {
+          "duration": 300,
+          "grow_up": { "event": "portfolio:on_grow_up", "target": "self" }
+        }
+      },
+      "portfolio:adult": {
+        "minecraft:scale": { "value": 1.0 }
+      }
+    },
+    "components": {
+      "minecraft:sittable": {
+        "sit_event": {
+          "event": "portfolio:on_sit_state_change",
+          "target": "self"
+        },
+        "stand_event": {
+          "event": "portfolio:on_sit_state_change",
+          "target": "self"
+        }
+      },
+      "minecraft:type_family": {
+        "family": ["glim", "companion", "mob"]
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/glim.json"
+      },
+      "minecraft:nameable": {
+        "always_show": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 0.6
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:movement": {
+        "value": 0.28
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_water": false
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 1,
+        "speed_multiplier": 1.25,
+        "items": ["minecraft:sweet_berries", "minecraft:glow_berries"],
+        "within_radius": 10
+      },
+      "minecraft:behavior.follow_owner": {
+        "priority": 2,
+        "speed_multiplier": 1.2,
+        "start_distance": 6,
+        "stop_distance": 2
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 8
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      },
+
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "portfolio:on_player_interact"
+            },
+            "use_item": false,
+            "hurt_item": 0
+          }
+        ]
+      },
+
+      "minecraft:on_target_acquired": {
+        "event": "portfolio:on_target",
+        "target": "self"
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "randomize": [
+          { "weight": 5, "add": { "component_groups": ["portfolio:adult"] } },
+          {
+            "weight": 1,
+            "add": { "component_groups": ["portfolio:baby"] }
+          }
+        ]
+      },
+      "portfolio:on_grow_up": {
+        "remove": { "component_groups": ["portfolio:baby"] },
+        "add": { "component_groups": ["portfolio:adult"] }
+      },
+      "portfolio:on_player_interact": {
+        "trigger": {}
+      },
+      "portfolio:on_sit_state_change": {
+        "trigger": {}
+      }
+    }
+  }
+}

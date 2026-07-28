@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "portfolio:glim",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "default": "textures/entity/glim"
+      },
+      "geometry": {
+        "default": "geometry.glim"
+      },
+      "animations": {
+        "idle": "animation.glim.idle",
+        "walk": "animation.glim.walk",
+        "sit": "animation.glim.sit",
+        "happy_ears": "animation.glim.happy_ears",
+        "look_at_target": "animation.glim.look_at_target",
+        "movement_controller": "controller.animation.glim.movement",
+        "mood_controller": "controller.animation.glim.mood"
+      },
+      "scripts": {
+        "animate": [
+          "movement_controller",
+          "mood_controller",
+          "look_at_target"
+        ]
+      },
+      "render_controllers": ["controller.render.glim"],
+      "spawn_egg": {
+        "texture": "glim_spawn_egg"
+      }
+    }
+  }
+}

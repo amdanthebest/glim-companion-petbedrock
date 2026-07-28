@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Companion Pet - RP",
+    "description": "Modelos, animaciones y texturas de la mascota compañera.",
+    "uuid": "93e91ae8-f653-477e-97a0-0d8458c95407",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2602d777-414a-4784-8c5f-1c377f2b0efe",
+      "version": [1, 0, 0]
+    }
+  ]
+}

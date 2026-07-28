@@ -1,0 +1,17 @@
+{
+  "name": "companion-pet-addon",
+  "version": "1.0.0",
+  "description": "Portfolio add-on de Minecraft Bedrock: mascota compañera (Glim) con IA custom, Molang y Scripting API en TypeScript.",
+  "private": true,
+  "scripts": {
+    "build": "esbuild behavior_pack/scripts/src/main.ts --bundle --outfile=behavior_pack/scripts/main.js --format=esm --external:@minecraft/server --external:@minecraft/server-ui --minify=false",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@minecraft/server": "^1.17.0",
+    "@minecraft/server-ui": "^1.3.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.0"
+  }
+}

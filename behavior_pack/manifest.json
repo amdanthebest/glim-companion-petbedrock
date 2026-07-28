@@ -1,0 +1,38 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Companion Pet - BP",
+    "description": "Mascota compañera con IA custom, Molang y Scripting API. Portfolio piece.",
+    "uuid": "409408cb-5e65-4ede-8e10-8455b0995c4f",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5339ebaa-17cf-4159-8fcf-2aeee6917042",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "53132728-82b9-4820-81af-423195c985df",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.17.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.3.0"
+    },
+    {
+      "uuid": "93e91ae8-f653-477e-97a0-0d8458c95407",
+      "version": [1, 0, 0]
+    }
+  ]
+}
