@@ -1,113 +1,105 @@
-# Glim — Companion Pet Add-On
+# Glim Personal Pet — Minecraft Bedrock Companion Add-On
 
-Add-on de Minecraft Bedrock hecho como pieza de portafolio, enfocado en
-demostrar dominio del stack completo de desarrollo: **behavior JSON
-data-driven**, **Molang** y **Scripting API en TypeScript**.
+A production-grade Minecraft Bedrock Add-on built to showcase end-to-end add-on development mastery: **Data-driven Entity JSON Architecture**, **Molang Reactivity**, and **Scripting API in TypeScript**.
 
-Glim es un zorro espíritu domable con un sistema de hambre/felicidad
-persistente, IA propia, y una animación/render controller que reacciona
-en tiempo real al estado del jugador con la mascota.
+Featuring **Glim**, an interactive spirit fox companion equipped with persistent stat management (hunger & happiness), dynamic leveling, clean sitting state management, particle effects, custom audio events, and multi-language support (English, Spanish).
 
-## Por qué este proyecto
+---
 
-Está pensado para cubrir, en un solo add-on chico pero completo, las áreas
-que un equipo de Marketplace suele evaluar:
+## 🚀 Product Overview
 
-- **Diseño de entidad JSON**: components, component groups, properties
-  sincronizadas cliente/servidor, eventos.
-- **Molang aplicado de verdad**: animation controllers que leen
-  `query.property()` para decidir estado, render controller que tiñe
-  la textura según mood, animaciones proceduraless (`math.sin`,
-  `query.anim_time`, `query.modified_move_speed`).
-- **Scripting API (TypeScript)**: estado persistente vía dynamic
-  properties, UI nativa (`ActionFormData`), manejo de inventario,
-  arquitectura en módulos (no todo en un archivo).
-- **Pipeline real**: `tsc` para typecheck, `esbuild` para bundle,
-  script de empaquetado a `.mcaddon`.
+- **Fox Companion Model & AI**: Custom Fox entity model that follows the owner seamlessly with automatic teleportation fallback.
+- **Strict Sitting Control**: When ordered to sit via the UI, all AI behaviors (follow, stroll, tempt, look around) freeze strictly to ensure the pet stays on spot.
+- **Persistent Progression & Leveling**: Hunger, happiness, and level survive world reloads and session restarts via Dynamic Properties.
+- **Visual & Audio Feedback**:
+  - Heart particles on feeding/petting.
+  - Level-Up celebrations featuring **Totem & Happy Villager particle bursts** + triumph sound.
+  - Custom audio events for feeding, sitting, and standing.
+- **Minimalist Name System**: Clean, white-text (`§f`) floating tag display.
+- **Marketplace-Ready UI & i18n**: Fully localized in English (`en_US`), Spanish Europe (`es_ES`), and Spanish Latin America (`es_MX`).
 
-## Features
+---
 
-- 🦊 IA: sigue al dueño, se deja tentar con bayas, deambula, mira al jugador.
-- 🍓 Sistema de hambre/felicidad persistente entre sesiones (dynamic properties).
-- 🪑 Se puede sentar/levantar (toca al zorro para abrir el menú).
-- 😊 Cambia de animación y tinte de textura según su estado de ánimo (Molang puro, sin scripting).
-- 🎛️ Menú de interacción con `ActionFormData`: sentar, acariciar, alimentar.
-- 🥚 Spawn egg custom — no aparece por generación natural, control total para testear.
+## 🛠️ Technical Architecture & Key Decisions
 
-## Estructura del proyecto
+1. **Clean Client/Server Separation (Server-Side Mood Sync)**:
+   - `GlimPet.syncMood()` calculates the pet's mood server-side and writes it to an Entity Property (`portfolio:mood`).
+   - Client-side Molang controllers (`animation_controllers` & `render_controllers`) react asynchronously to state changes without clogging the server script loop.
+
+2. **Performance-Optimized State Decay**:
+   - Uses `system.runInterval` instead of an expensive per-tick listener, running hunger decay checks every 30 seconds for zero performance footprint.
+
+3. **Persistent Dynamic Properties**:
+   - Entity stats (`portfolio:hunger`, `portfolio:happiness`, `portfolio:level`) are saved using `setDynamicProperty()` directly on the entity instance.
+
+4. **Modular TypeScript Architecture**:
+   - Strict typings (`tsconfig.json`), separated constants, modular UI controllers (`ui.ts`), and OOP entity wrapper (`GlimPet.ts`).
+   - Externalized `@minecraft/server` & `@minecraft/server-ui` dependencies built via `esbuild`.
+
+---
+
+## 📂 Project Structure
 
 ```
 companion-pet/
 ├── behavior_pack/
-│   ├── entities/glim.json              # Componentes, IA, properties, eventos
-│   ├── items/glim_spawn_egg.json
-│   ├── loot_tables/entities/glim.json
-│   ├── scripts/src/                    # Fuente TypeScript
-│   │   ├── main.ts                     # Entry point, registro de eventos
-│   │   ├── GlimPet.ts                  # Wrapper de estado (dynamic properties)
-│   │   ├── ui.ts                       # Menú ActionFormData
-│   │   └── constants.ts
-│   └── manifest.json
+│   ├── entities/glim.json              # Entity behavior, AI components & properties
+│   ├── items/glim_spawn_egg.json       # Custom spawn egg item definition
+│   ├── loot_tables/entities/glim.json  # Entity loot table
+│   ├── scripts/src/                    # TypeScript source files
+│   │   ├── main.ts                     # Entry point & event listeners
+│   │   ├── GlimPet.ts                  # Persistent state wrapper
+│   │   ├── ui.ts                       # ActionFormData & ModalFormData UI
+│   │   └── constants.ts                # Configuration & sound IDs
+│   └── manifest.json                   # Behavior pack manifest (v1.0.7)
 ├── resource_pack/
-│   ├── entity/glim.entity.json         # Client entity: geometry/textura/anims
-│   ├── models/entity/glim.geo.json     # Modelo low-poly
-│   ├── animations/glim.animation.json  # Idle/walk/sit/happy, Molang
-│   ├── animation_controllers/          # Máquina de estados (Molang)
-│   ├── render_controllers/             # Tinte dinámico según mood
-│   └── manifest.json
-├── build.sh                            # Compila y empaqueta a .mcaddon
-├── package.json
-└── tsconfig.json
+│   ├── entity/glim.entity.json         # Client entity definition & controllers
+│   ├── models/entity/glim.geo.json     # 3D geometry model
+│   ├── animations/glim.animation.json  # Procedural Molang animations
+│   ├── animation_controllers/          # State machine logic
+│   ├── sound_definitions.json          # Audio event mappings
+│   ├── texts/                          # i18n localization (en_US, es_ES, es_MX)
+│   └── manifest.json                   # Resource pack manifest (v1.0.7)
+├── build.sh                            # Packaging script
+├── package.json                        # NPM build pipeline
+└── tsconfig.json                       # TypeScript configuration
 ```
 
-## Cómo correrlo
+---
 
-Requiere Node.js 18+.
+## 📦 Requirements & Installation
 
-```bash
-npm install
-npm run build       # compila TS -> behavior_pack/scripts/main.js
-./build.sh           # opcional: genera dist/companion_pet.mcaddon instalable
-```
+### Requirements
+- **Minecraft Bedrock Edition** v1.21.0 or higher.
+- **World Settings**: **Beta APIs / Experimental Features** enabled (required for Scripting API).
+- **Node.js** 18+ (for development/building).
 
-Para desarrollo iterativo (recompila en cada cambio):
+### How to Build & Install
 
-```bash
-npm run watch
-```
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Luego copia (o symlink) `behavior_pack/` y `resource_pack/` a las carpetas
-`development_behavior_packs` / `development_resource_packs` de Minecraft,
-o instala directamente `dist/companion_pet.mcaddon` generado por `build.sh`.
+2. Compile TypeScript:
+   ```bash
+   npm run build
+   ```
 
-Activa ambos packs en un mundo con **Beta APIs** habilitadas (necesario
-para la Scripting API), invoca `/give @s portfolio:glim_spawn_egg` y
-plántalo.
+3. Package into `.mcaddon`:
+   ```bash
+   # Linux/macOS
+   ./build.sh
 
-## Decisiones técnicas destacables
+   # Windows (PowerShell)
+   npm run build
+   ```
 
-- **Mood centralizado server-side**: `GlimPet.syncMood()` es la única
-  fuente de verdad que decide el mood; se escribe una vez como entity
-  property y todo el lado visual (animation controller + render
-  controller) reacciona solo, sin que el script tenga que tocar nada
-  de Molang directamente. Separación limpia server/client.
-- **`system.runInterval` en vez de tick handler manual** para el
-  decaimiento de hambre — evita iterar todas las entidades del mundo
-  cada tick innecesariamente.
-- **Dynamic properties para persistencia real**: el hambre/felicidad
-  sobrevive a un reload del mundo, a diferencia de guardar estado en
-  memoria.
-- **`@minecraft/server` y `@minecraft/server-ui` como external** en el
-  bundle de esbuild: son módulos que provee el runtime de Minecraft,
-  no deben bundlearse.
+4. Double-click **`dist/glim_pet.mcaddon`** to import directly into Minecraft.
+5. In game, spawn the pet using `/give @s portfolio:glim_spawn_egg`.
 
-## Próximos pasos (roadmap del portafolio)
+---
 
-- [ ] Reproducción de sonidos custom en eventos clave (alimentar, sentar)
-- [ ] Partículas al subir de nivel de felicidad
-- [ ] Sistema de "regalo diario" con `system.runTimeout` persistente vía scoreboard
-- [ ] Tests automatizados con `@minecraft/server-gametest`
+## 📄 License
 
-## Licencia
-
-MIT — libre de usar como referencia de portafolio.
+MIT License — Free to use as a portfolio reference.

@@ -1,10 +1,10 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Companion Pet - BP",
-    "description": "Mascota compañera con IA custom, Molang y Scripting API. Portfolio piece.",
+    "name": "Glim Personal Pet - BP",
+    "description": "Interactive Glim Companion Pet with Custom AI, leveling, sound effects, and Scripting API.",
     "uuid": "409408cb-5e65-4ede-8e10-8455b0995c4f",
-    "version": [1, 0, 0],
+    "version": [1, 0, 8],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [

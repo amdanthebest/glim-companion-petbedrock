@@ -30,16 +30,31 @@
       },
       "portfolio:adult": {
         "minecraft:scale": { "value": 1.0 }
+      },
+      "portfolio:sitting": {
+        "minecraft:is_sitting": {},
+        "minecraft:movement": { "value": 0.0 }
+      },
+      "portfolio:standing": {
+        "minecraft:movement": { "value": 0.28 }
       }
     },
     "components": {
+      "minecraft:is_tamed": {},
+      "minecraft:tameable": {
+        "probability": 1.0,
+        "tame_items": [
+          "minecraft:sweet_berries",
+          "minecraft:glow_berries"
+        ]
+      },
       "minecraft:sittable": {
         "sit_event": {
-          "event": "portfolio:on_sit_state_change",
+          "event": "portfolio:on_sit",
           "target": "self"
         },
         "stand_event": {
-          "event": "portfolio:on_sit_state_change",
+          "event": "portfolio:on_stand",
           "target": "self"
         }
       },
@@ -50,7 +65,8 @@
         "table": "loot_tables/entities/glim.json"
       },
       "minecraft:nameable": {
-        "always_show": true
+        "always_show": true,
+        "allow_name_tag_renaming": true
       },
       "minecraft:persistent": {},
       "minecraft:collision_box": {
@@ -81,28 +97,59 @@
       "minecraft:behavior.float": {
         "priority": 0
       },
-      "minecraft:behavior.tempt": {
+      "minecraft:behavior.follow_owner": {
         "priority": 1,
+        "speed_multiplier": 1.5,
+        "start_distance": 2,
+        "stop_distance": 1,
+        "can_teleport": true,
+        "filters": {
+          "test": "bool_property",
+          "subject": "self",
+          "property": "portfolio:is_sitting",
+          "value": false
+        }
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 2,
         "speed_multiplier": 1.25,
         "items": ["minecraft:sweet_berries", "minecraft:glow_berries"],
-        "within_radius": 10
-      },
-      "minecraft:behavior.follow_owner": {
-        "priority": 2,
-        "speed_multiplier": 1.2,
-        "start_distance": 6,
-        "stop_distance": 2
+        "within_radius": 10,
+        "filters": {
+          "test": "bool_property",
+          "subject": "self",
+          "property": "portfolio:is_sitting",
+          "value": false
+        }
       },
       "minecraft:behavior.random_stroll": {
         "priority": 5,
-        "speed_multiplier": 0.8
+        "speed_multiplier": 0.8,
+        "filters": {
+          "test": "bool_property",
+          "subject": "self",
+          "property": "portfolio:is_sitting",
+          "value": false
+        }
       },
       "minecraft:behavior.look_at_player": {
         "priority": 6,
-        "look_distance": 8
+        "look_distance": 8,
+        "filters": {
+          "test": "bool_property",
+          "subject": "self",
+          "property": "portfolio:is_sitting",
+          "value": false
+        }
       },
       "minecraft:behavior.random_look_around": {
-        "priority": 7
+        "priority": 7,
+        "filters": {
+          "test": "bool_property",
+          "subject": "self",
+          "property": "portfolio:is_sitting",
+          "value": false
+        }
       },
 
       "minecraft:interact": {
@@ -141,10 +188,15 @@
         "remove": { "component_groups": ["portfolio:baby"] },
         "add": { "component_groups": ["portfolio:adult"] }
       },
-      "portfolio:on_player_interact": {
-        "trigger": {}
+      "portfolio:on_sit": {
+        "remove": { "component_groups": ["portfolio:standing"] },
+        "add": { "component_groups": ["portfolio:sitting"] }
       },
-      "portfolio:on_sit_state_change": {
+      "portfolio:on_stand": {
+        "remove": { "component_groups": ["portfolio:sitting"] },
+        "add": { "component_groups": ["portfolio:standing"] }
+      },
+      "portfolio:on_player_interact": {
         "trigger": {}
       }
     }

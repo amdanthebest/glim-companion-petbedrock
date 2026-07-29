@@ -1,26 +1,25 @@
 #!/usr/bin/env bash
-# Compila el TypeScript y empaqueta BP+RP en un único .mcaddon
-# instalable con doble click en dispositivos con Minecraft Bedrock.
+# Compiles TypeScript and packages BP+RP into a single double-clickable .mcaddon.
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-echo "→ Compilando TypeScript..."
+echo "→ Compiling TypeScript..."
 npm run build
 
-echo "→ Limpiando build anterior..."
+echo "→ Cleaning previous build..."
 rm -rf dist
 mkdir -p dist
 
-echo "→ Empaquetando behavior_pack..."
+echo "→ Packaging behavior_pack..."
 cd behavior_pack && zip -r -q ../dist/behavior_pack.mcpack . -x "*.DS_Store" && cd ..
 
-echo "→ Empaquetando resource_pack..."
+echo "→ Packaging resource_pack..."
 cd resource_pack && zip -r -q ../dist/resource_pack.mcpack . -x "*.DS_Store" && cd ..
 
-echo "→ Combinando en .mcaddon..."
+echo "→ Combining into .mcaddon..."
 cd dist
-zip -q companion_pet.mcaddon behavior_pack.mcpack resource_pack.mcpack
+zip -q glim_pet.mcaddon behavior_pack.mcpack resource_pack.mcpack
 cd ..
 
-echo "✓ Listo: dist/companion_pet.mcaddon"
+echo "✓ Done: dist/glim_pet.mcaddon"

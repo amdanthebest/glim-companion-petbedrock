@@ -1,10 +1,10 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Companion Pet - RP",
-    "description": "Modelos, animaciones y texturas de la mascota compañera.",
+    "name": "Glim Personal Pet - RP",
+    "description": "Models, animations, textures, and UI elements for Glim Companion Pet.",
     "uuid": "93e91ae8-f653-477e-97a0-0d8458c95407",
-    "version": [1, 0, 0],
+    "version": [1, 0, 8],
     "min_engine_version": [1, 21, 0]
   },
   "modules": [

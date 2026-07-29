@@ -1,5 +1,5 @@
-item.portfolio:glim_spawn_egg.name=Glim Spawn Egg
-entity.portfolio:glim.name=Glim
+item.portfolio:glim_spawn_egg.name=Spawn Glim Personal Pet
+entity.portfolio:glim.name=Glim Personal Pet
 
-pack.name=Companion Pet - RP
-pack.description=Modelos, animaciones y texturas de Glim, la mascota compañera.
+pack.name=Glim Personal Pet - Resource Pack
+pack.description=Official Glim Personal Pet Companion Resource Pack. High-quality animations, visual mood triggers, sound effects and UI.

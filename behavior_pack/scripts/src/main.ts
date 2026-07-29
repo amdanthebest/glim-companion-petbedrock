@@ -8,8 +8,8 @@ import {
 } from "./constants";
 
 /**
- * Al nacer/spawnear, inicializa las dynamic properties si es la primera vez
- * que existe esta entidad (evita resetear stats en un reload del mundo).
+ * Initializes entity dynamic properties on spawn if it's the first time
+ * the entity is created (prevents resetting stats on world reloads).
  */
 world.afterEvents.entitySpawn.subscribe((event) => {
   const { entity } = event;
@@ -21,25 +21,37 @@ world.afterEvents.entitySpawn.subscribe((event) => {
   if (entity.getDynamicProperty(DYNAMIC_PROPS.happiness) === undefined) {
     entity.setDynamicProperty(DYNAMIC_PROPS.happiness, 50);
   }
+  if (entity.getDynamicProperty(DYNAMIC_PROPS.level) === undefined) {
+    entity.setDynamicProperty(DYNAMIC_PROPS.level, 1);
+  }
+
+  // Automatically tame to closest player on spawn so follow behavior works smoothly
+  try {
+    const players = entity.dimension.getPlayers({ location: entity.location, maxDistance: 10 });
+    if (players.length > 0) {
+      const tameable = entity.getComponent("minecraft:tameable");
+      if (tameable) {
+        tameable.tame(players[0]);
+      }
+    }
+  } catch {}
 });
 
 /**
- * Interacción del jugador (click derecho) -> abre el menú de gestión.
- * Disparado por el evento portfolio:on_player_interact definido en glim.json,
- * que a su vez viene del componente minecraft:interact.
+ * Player right-click interaction -> opens the pet management UI form.
+ * Triggered by portfolio:on_player_interact event defined in glim.json.
  */
 world.afterEvents.playerInteractWithEntity.subscribe((event) => {
   const { player, target } = event;
   if (!GlimPet.isGlim(target)) return;
 
   const pet = new GlimPet(target);
-  // El form es async; no bloqueamos el hilo principal del juego.
   openGlimMenu(player, pet);
 });
 
 /**
- * Loop de decaimiento de hambre. Usamos system.runInterval en vez de
- * un tick handler manual: más barato y con throttling incorporado.
+ * Hunger decay loop. Uses system.runInterval instead of a manual per-tick handler
+ * for optimum performance and built-in throttling.
  */
 system.runInterval(() => {
   for (const entity of world.getDimension("overworld").getEntities({
@@ -50,4 +62,4 @@ system.runInterval(() => {
   }
 }, HUNGER_DECAY_INTERVAL_TICKS);
 
-console.warn("[Glim] Scripting API cargada correctamente.");
+console.warn("[Glim] Scripting API loaded successfully.");

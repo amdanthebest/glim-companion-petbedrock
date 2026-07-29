@@ -1,0 +1,26 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "mob.glim.feed": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/random/eat1",
+        "sounds/random/eat2",
+        "sounds/random/eat3"
+      ]
+    },
+    "mob.glim.sit": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/mob/fox/sleep"
+      ]
+    },
+    "mob.glim.stand": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/mob/fox/sniff1",
+        "sounds/mob/fox/sniff2"
+      ]
+    }
+  }
+}

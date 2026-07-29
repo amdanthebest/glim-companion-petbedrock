@@ -5,13 +5,7 @@
       "geometry": "Geometry.default",
       "materials": [{ "*": "Material.default" }],
       "textures": ["Texture.default"],
-      "part_visibility": [{ "*": true }],
-      "color": {
-        "r": "query.property('portfolio:mood') == 'happy' ? 1.0 : 1.0",
-        "g": "query.property('portfolio:mood') == 'hungry' ? 0.75 : 1.0",
-        "b": "query.property('portfolio:mood') == 'hungry' ? 0.75 : 1.0",
-        "a": 1.0
-      }
+      "part_visibility": [{ "*": true }]
     }
   }
 }

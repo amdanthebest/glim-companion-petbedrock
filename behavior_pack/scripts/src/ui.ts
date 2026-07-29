@@ -1,5 +1,5 @@
 import { Player } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { GlimPet } from "./GlimPet";
 import {
   FEED_HAPPINESS_GAIN,
@@ -9,22 +9,24 @@ import {
 } from "./constants";
 
 /**
- * Abre el menú de interacción con Glim para el jugador dado.
- * Se llama desde el handler de minecraft:interact (evento afterEvents.entityInteract
- * disparado por portfolio:on_player_interact en el JSON de la entidad).
+ * Opens the interaction UI menu for Glim when right-clicked by a player.
+ * Called from minecraft:interact event handler (portfolio:on_player_interact).
  */
 export async function openGlimMenu(player: Player, pet: GlimPet): Promise<void> {
+  const displayName = pet.customName ? pet.customName : "Glim";
   const form = new ActionFormData()
-    .title("Glim")
+    .title(`§f${displayName}§r`)
     .body(
-      `Hambre: ${pet.hunger}/100\n` +
-      `Felicidad: ${pet.happiness}/100\n` +
-      `Estado: ${pet.isSitting ? "Sentado" : "De pie"}`
+      `⭐ Level: ${pet.level}\n` +
+      `🍖 Hunger: ${pet.hunger}/100\n` +
+      `❤ Happiness: ${pet.happiness}/100\n` +
+      `📌 Status: ${pet.isSitting ? "Sitting" : "Following"}`
     )
-    .button(pet.isSitting ? "Levantar" : "Sentar")
-    .button("Acariciar")
-    .button("Alimentar (necesita bayas en mano)")
-    .button("Cerrar");
+    .button(pet.isSitting ? "Stand Up" : "Sit Down")
+    .button("Pet")
+    .button("Feed")
+    .button("Rename")
+    .button("Close");
 
   const response = await form.show(player);
   if (response.canceled || response.selection === undefined) return;
@@ -40,8 +42,28 @@ export async function openGlimMenu(player: Player, pet: GlimPet): Promise<void> 
       tryFeed(player, pet);
       break;
     case 3:
+      openRenameModal(player, pet);
+      break;
+    case 4:
     default:
       break;
+  }
+}
+
+async function openRenameModal(player: Player, pet: GlimPet): Promise<void> {
+  const modal = new ModalFormData()
+    .title("Pet Name")
+    .textField("Enter custom name:", "e.g., Toby", pet.customName);
+
+  const response = await modal.show(player);
+  if (response.canceled || !response.formValues) return;
+
+  const newName = String(response.formValues[0]).trim();
+  pet.setNameTag(newName);
+  if (newName) {
+    player.onScreenDisplay.setActionBar(`§fName set to: ${newName}§r`);
+  } else {
+    player.onScreenDisplay.setActionBar(`§fName reset to default.§r`);
   }
 }
 
@@ -55,7 +77,7 @@ function tryFeed(player: Player, pet: GlimPet): void {
 
   if (!item || !TEMPT_ITEMS.has(item.typeId)) {
     player.onScreenDisplay.setActionBar(
-      "Glim solo come sweet berries o glow berries."
+      "Glim only eats sweet berries or glow berries."
     );
     return;
   }
